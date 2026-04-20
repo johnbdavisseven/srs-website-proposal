@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en" data-palette="signal" data-type="default" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Supreme Rental Services — Frac Tank Rental · TX + NM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <template id="__bundler_thumbnail">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <rect width="100" height="100" fill="#1B4FA0"/>
+      <text x="50" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="26" fill="#fff" font-style="italic" letter-spacing="-1">SRS</text>
+    </svg>
+  </template>
+  <div id="root"></div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="components/Nav.jsx"></script>
+  <script type="text/babel" src="components/Hero.jsx"></script>
+  <script type="text/babel" src="components/Portal.jsx"></script>
+  <script type="text/babel" src="components/Equipment.jsx"></script>
+  <script type="text/babel" src="components/ServiceArea.jsx"></script>
+  <script type="text/babel" src="components/About.jsx"></script>
+  <script type="text/babel" src="components/Footer.jsx"></script>
+
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "heroVariant": "portal",
+      "palette": "steel",
+      "type": "default",
+      "theme": "light"
+    }/*EDITMODE-END*/;
+
+    const App = () => {
+      const [settings, setSettings] = React.useState(TWEAK_DEFAULTS);
+
+      React.useEffect(() => {
+        const html = document.documentElement;
+        html.setAttribute('data-palette', settings.palette);
+        html.setAttribute('data-type', settings.type);
+        html.setAttribute('data-theme', settings.theme);
+      }, [settings]);
+
+      return (
+        <div data-screen-label="01 Homepage">
+          <Nav/>
+          <Hero variant={settings.heroVariant}/>
+          <PortalSection/>
+          <Equipment/>
+          <ServiceArea/>
+          <About/>
+          <SafetyBand/>
+          <ContactBanner/>
+          <Footer/>
+        </div>
+      );
+    };
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+  </script>
+</body>
+</html>
